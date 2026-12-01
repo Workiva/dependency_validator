@@ -79,10 +79,11 @@ Future<bool> checkPackage({required String root}) async {
     sourceUrl: pubspecFile.uri,
   );
 
+  final workspacePackages = pubspec.workspacePackages(root);
   var subResult = true;
   if (pubspec.isWorkspaceRoot) {
     logger.fine('In a workspace. Recursing through sub-packages...');
-    for (final package in pubspec.workspace ?? []) {
+    for (final package in workspacePackages) {
       subResult &= await checkPackage(root: '$root/$package');
       logger.info('');
     }
@@ -111,7 +112,7 @@ Future<bool> checkPackage({required String root}) async {
   final nestedPackageGlobs = [
     for (final nested in nestedPackages)
       makeGlob('${p.normalize(nested.path)}/**'),
-    for (final subpackage in pubspec.workspace ?? [])
+    for (final subpackage in workspacePackages)
       makeGlob('${p.normalize('$root/$subpackage')}/**'),
   ];
   logger.fine(

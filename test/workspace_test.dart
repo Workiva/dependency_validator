@@ -149,4 +149,40 @@ void main() => group('Workspaces', () {
           ),
         );
       });
+
+      group('supports glob entries in the workspace field', () {
+        test(
+          'and validates matched sub-packages',
+          () => checkWorkspace(
+            workspace: usesHttp,
+            workspaceDeps: dependsOnHttp,
+            subpackage: usesMeta,
+            subpackageDeps: dependsOnMeta,
+            workspaceEntries: ['sub*'],
+          ),
+        );
+
+        test(
+          'and fails when a matched sub-package has an issue',
+          () => checkWorkspace(
+            workspace: usesHttp,
+            workspaceDeps: dependsOnHttp,
+            subpackage: usesHttp,
+            subpackageDeps: {},
+            workspaceEntries: ['*'],
+            matcher: isFalse,
+          ),
+        );
+
+        test(
+          'and ignores brace-glob alternatives that match nothing',
+          () => checkWorkspace(
+            workspace: [],
+            workspaceDeps: {},
+            subpackage: usesHttp,
+            subpackageDeps: dependsOnHttp,
+            workspaceEntries: ['{subpackage,missing}'],
+          ),
+        );
+      });
     });

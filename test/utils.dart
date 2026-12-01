@@ -76,6 +76,7 @@ Future<void> checkWorkspace({
   required List<d.Descriptor> subpackage,
   DepValidatorConfig? workspaceConfig,
   DepValidatorConfig? subpackageConfig,
+  List<String> workspaceEntries = const ['subpackage'],
   Level logLevel = Level.OFF,
   Matcher matcher = isTrue,
 }) async {
@@ -83,7 +84,7 @@ Future<void> checkWorkspace({
     'workspace',
     environment: requireDart36,
     dependencies: workspaceDeps,
-    workspace: ['subpackage'],
+    workspace: workspaceEntries,
   );
   final subpackagePubspec = Pubspec(
     'subpackage',
