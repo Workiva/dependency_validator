@@ -1,5 +1,6 @@
 # Unreleased
-<!-- Add unreleased changes here -->
+
+- Adds support for globs in pub workspace fields
 
 # 5.1.0
 
