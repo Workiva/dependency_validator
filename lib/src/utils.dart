@@ -15,6 +15,7 @@
 import 'dart:io';
 
 import 'package:glob/glob.dart';
+import 'package:glob/list_local_fs.dart';
 import 'package:io/ansi.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:logging/logging.dart';
@@ -223,6 +224,41 @@ extension PubspecUtils on Pubspec {
 
   /// Whether this package is a sub-package in a Pub Workspace.
   bool get isInWorkspace => resolution == 'workspace';
+
+  /// The relative paths of every sub-package in this workspace, relative to
+  /// [root].
+  ///
+  /// Entries in the `workspace` field may be glob patterns (e.g. `pkgs/*`).
+  /// Glob entries are expanded to every matching directory under [root] that
+  /// contains a `pubspec.yaml`. Literal entries are returned as-is.
+  List<String> workspacePackages(String root) => [
+        for (final entry in workspace ?? const <String>[])
+          ...expandWorkspaceEntry(root, entry),
+      ];
+}
+
+final _globChars = RegExp(r'[*?\[\]{}]');
+
+/// Expands a single `workspace` [entry] relative to [root].
+///
+/// If [entry] contains glob syntax, returns the sorted, relative paths of all
+/// matching directories that contain a `pubspec.yaml`. Otherwise returns
+/// [entry] unchanged.
+List<String> expandWorkspaceEntry(String root, String entry) {
+  if (!_globChars.hasMatch(entry)) return [entry];
+  final glob = Glob(p.posix.normalize(entry.replaceAll(r'\', '/')));
+  final matches = <String>{};
+  try {
+    for (final entity in glob.listSync(root: root, followLinks: false)) {
+      if (entity is! Directory) continue;
+      if (!File(p.join(entity.path, 'pubspec.yaml')).existsSync()) continue;
+      matches
+          .add(p.posix.joinAll(p.split(p.relative(entity.path, from: root))));
+    }
+  } on FileSystemException catch (e) {
+    logger.fine('Could not expand workspace glob "$entry": $e');
+  }
+  return matches.toList()..sort();
 }
 
 /// Makes a glob object for the given path.
