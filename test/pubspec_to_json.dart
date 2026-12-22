@@ -10,7 +10,7 @@ extension<K, V> on Map<K, V> {
 
 typedef Json = Map<String, dynamic>;
 
-extension on Dependency {
+extension _DependencyToJson on Dependency {
   Json toJson() => switch (this) {
         SdkDependency(:final sdk, :final version) => {
             "sdk": sdk,
@@ -45,11 +45,11 @@ extension PubspecToJson on Pubspec {
         if (workspace != null) "workspace": workspace,
         "dependencies": {
           for (final (name, dependency) in dependencies.records)
-            name: dependency.toJson(),
+            name: _DependencyToJson(dependency).toJson(),
         },
         "dev_dependencies": {
           for (final (name, dependency) in devDependencies.records)
-            name: dependency.toJson(),
+            name: _DependencyToJson(dependency).toJson(),
         },
         // ...
       };
