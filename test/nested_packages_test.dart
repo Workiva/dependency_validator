@@ -29,13 +29,15 @@ void main() => group('Nested packages', () {
         );
 
         final dir = d.dir('code_assets', [
-          d.file('pubspec.yaml', jsonEncode(rootPubspec.toJson())),
+          d.file(
+              'pubspec.yaml', jsonEncode(PubspecToJson(rootPubspec).toJson())),
           d.dir('lib', [
             d.file('code_assets.dart', 'import "package:http/http.dart";'),
           ]),
           d.dir('example', [
             d.dir('host_name', [
-              d.file('pubspec.yaml', jsonEncode(nestedPubspec.toJson())),
+              d.file('pubspec.yaml',
+                  jsonEncode(PubspecToJson(nestedPubspec).toJson())),
               d.dir('tool', [
                 d.file('ffigen.dart', 'import "package:ffigen/ffigen.dart";'),
               ]),
@@ -70,14 +72,16 @@ void main() => group('Nested packages', () {
         );
 
         final dir = d.dir('code_assets_with_issue', [
-          d.file('pubspec.yaml', jsonEncode(rootPubspec.toJson())),
+          d.file(
+              'pubspec.yaml', jsonEncode(PubspecToJson(rootPubspec).toJson())),
           d.dir('tool', [
             // Undeclared dependency in root package's own tool dir
             d.file('root_tool.dart', 'import "package:meta/meta.dart";'),
           ]),
           d.dir('example', [
             d.dir('host_name', [
-              d.file('pubspec.yaml', jsonEncode(nestedPubspec.toJson())),
+              d.file('pubspec.yaml',
+                  jsonEncode(PubspecToJson(nestedPubspec).toJson())),
               d.dir('tool', [
                 d.file('ffigen.dart', 'import "package:ffigen/ffigen.dart";'),
               ]),
@@ -103,12 +107,13 @@ void main() => group('Nested packages', () {
         );
 
         final dir = d.dir('root_pkg', [
-          d.file('pubspec.yaml', jsonEncode(rootPubspec.toJson())),
+          d.file(
+              'pubspec.yaml', jsonEncode(PubspecToJson(rootPubspec).toJson())),
           d.dir('example', [
             d.dir('nested', [
               d.dir('deep', [
-                d.file(
-                    'pubspec.yaml', jsonEncode(deeplyNestedPubspec.toJson())),
+                d.file('pubspec.yaml',
+                    jsonEncode(PubspecToJson(deeplyNestedPubspec).toJson())),
                 d.dir('lib', [
                   d.file('deep.dart', 'import "package:meta/meta.dart";'),
                 ]),
@@ -134,10 +139,12 @@ void main() => group('Nested packages', () {
         );
 
         final dir = d.dir('web_pkg', [
-          d.file('pubspec.yaml', jsonEncode(rootPubspec.toJson())),
+          d.file(
+              'pubspec.yaml', jsonEncode(PubspecToJson(rootPubspec).toJson())),
           d.dir('example', [
             d.dir('nested_web', [
-              d.file('pubspec.yaml', jsonEncode(nestedPubspec.toJson())),
+              d.file('pubspec.yaml',
+                  jsonEncode(PubspecToJson(nestedPubspec).toJson())),
               d.dir('web', [
                 d.file(
                     'style.scss', '@import "package:foo_styles/style.scss";'),
@@ -179,16 +186,19 @@ void main() => group('Nested packages', () {
         );
 
         final dir = d.dir('workspace', [
-          d.file('pubspec.yaml', jsonEncode(workspacePubspec.toJson())),
+          d.file('pubspec.yaml',
+              jsonEncode(PubspecToJson(workspacePubspec).toJson())),
           d.dir('pkgs', [
             d.dir('code_assets', [
-              d.file('pubspec.yaml', jsonEncode(subpackagePubspec.toJson())),
+              d.file('pubspec.yaml',
+                  jsonEncode(PubspecToJson(subpackagePubspec).toJson())),
               d.dir('lib', [
                 d.file('code_assets.dart', 'import "package:http/http.dart";'),
               ]),
               d.dir('example', [
                 d.dir('host_name', [
-                  d.file('pubspec.yaml', jsonEncode(nestedPubspec.toJson())),
+                  d.file('pubspec.yaml',
+                      jsonEncode(PubspecToJson(nestedPubspec).toJson())),
                   d.dir('tool', [
                     d.file(
                         'ffigen.dart', 'import "package:ffigen/ffigen.dart";'),

@@ -30,7 +30,7 @@ Future<ProcessResult> checkProject({
       'dependency_validator': PathDependency(Directory.current.absolute.path),
     },
   );
-  final pubspecJson = pubspec.toJson();
+  final pubspecJson = PubspecToJson(pubspec).toJson();
   if (embedConfigInPubspec && config != null) {
     pubspecJson['dependency_validator'] = config.toJson();
   }
@@ -94,7 +94,8 @@ Future<void> checkWorkspace({
   );
   final dir = d.dir('workspace', [
     ...workspace,
-    d.file('pubspec.yaml', jsonEncode(workspacePubspec.toJson())),
+    d.file(
+        'pubspec.yaml', jsonEncode(PubspecToJson(workspacePubspec).toJson())),
     if (workspaceConfig != null)
       d.file(
         'dart_dependency_validator.yaml',
@@ -102,7 +103,8 @@ Future<void> checkWorkspace({
       ),
     d.dir('subpackage', [
       ...subpackage,
-      d.file('pubspec.yaml', jsonEncode(subpackagePubspec.toJson())),
+      d.file('pubspec.yaml',
+          jsonEncode(PubspecToJson(subpackagePubspec).toJson())),
       if (subpackageConfig != null)
         d.file(
           'dart_dependency_validator.yaml',
