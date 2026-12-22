@@ -1,6 +1,8 @@
 # Unreleased
 <!-- Add unreleased changes here -->
 
+- Raise CI Dart SDK to 3.13.5
+
 # 5.1.1
 
 - Adds support for globs in pub workspace fields
